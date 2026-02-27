@@ -1,0 +1,336 @@
+/* glowup.css */
+
+/* HERO */
+.glowup-hero {
+    position: relative;
+    height: 55vh;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 70px;
+    overflow: hidden;
+}
+
+.glowup-hero-bg {
+    position: absolute;
+    inset: 0;
+}
+
+.glowup-hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.glowup-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+.glowup-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 5%;
+    animation: heroFadeIn 1s ease;
+}
+
+.glowup-hero-content h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--white);
+    font-weight: 900;
+    margin: 0.6rem 0 0.8rem;
+}
+
+.glowup-hero-content p {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.05rem;
+    margin-bottom: 1.8rem;
+}
+
+/* UPLOAD CARD */
+.upload-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: calc(var(--radius) * 1.3);
+    box-shadow: var(--shadow-md);
+    padding: 2.5rem;
+    border: 1.5px solid #F0ECE5;
+}
+
+.upload-images-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.upload-zone {
+    flex: 1;
+    height: 200px;
+    border-radius: var(--radius);
+    border: 2px dashed #D5CFC5;
+    background: #FAF8F5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    overflow: hidden;
+    position: relative;
+}
+
+.upload-zone:hover {
+    border-color: var(--orange);
+    background: rgba(255, 107, 53, 0.04);
+}
+
+.upload-zone.has-image {
+    border-style: solid;
+    border-color: var(--green);
+}
+
+.upload-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    pointer-events: none;
+}
+
+.upload-placeholder.preview-active {
+    display: none;
+}
+
+.upload-icon {
+    font-size: 2.2rem;
+}
+
+.upload-label {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+.upload-sublabel {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.upload-arrow {
+    font-size: 2rem;
+    color: var(--orange);
+    flex-shrink: 0;
+    font-weight: bold;
+}
+
+.upload-form {
+    margin-top: 0.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.upload-form-footer {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+/* COMMUNITY GRID */
+.community-section {
+    background: #F8F5EF;
+}
+
+.glowup-filters {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+}
+
+.community-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 300px;
+    gap: 1.2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.glowup-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.glowup-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.glowup-card--tall {
+    grid-row: span 2;
+}
+
+.glowup-img-wrap {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+}
+
+.glowup-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.glowup-card:hover .glowup-img-wrap img {
+    transform: scale(1.06);
+}
+
+.glowup-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0);
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    padding: 1rem;
+    transition: var(--transition);
+}
+
+.glowup-card:hover .glowup-overlay {
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.comment-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: rgba(255, 255, 255, 0.92);
+    border: none;
+    border-radius: 50px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    backdrop-filter: blur(4px);
+}
+
+.comment-btn:hover {
+    background: var(--white);
+    transform: scale(1.08);
+}
+
+.glowup-info {
+    padding: 1rem 1.2rem;
+}
+
+.glowup-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0.5rem 0 0.6rem;
+    line-height: 1.5;
+}
+
+.glowup-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+/* COMMENT MODAL */
+.comment-list {
+    max-height: 250px;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.comment-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+}
+
+.comment-body {
+    flex: 1;
+}
+
+.comment-user {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--orange);
+    margin-bottom: 0.2rem;
+}
+
+.comment-body p {
+    font-size: 0.88rem;
+    color: var(--text);
+}
+
+.comment-input-row {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+}
+
+.comment-input-row input {
+    flex: 1;
+}
+
+/* HIDDEN CARDS */
+.glowup-card.hidden {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .community-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .glowup-card--tall {
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .upload-images-row {
+        flex-direction: column;
+    }
+
+    .upload-arrow {
+        transform: rotate(90deg);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .upload-form-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .community-grid {
+        grid-template-columns: 1fr;
+    }
+}

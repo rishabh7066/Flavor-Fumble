@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Explorer – FlavorFumble</title>
+    <meta name="description"
+        content="Explore street food, gourmet dishes, and desserts near you. Filter by category, find vendors, and discover your next favorite meal." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="explorer.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled" id="navbar">
+        <a href="index.html" class="nav-logo" style="color:var(--orange)">Flavor<span>Fumble</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="explorer.html" style="color:var(--orange)">Explore</a></li>
+            <li><a href="roulette.html">Spin 🎯</a></li>
+            <li><a href="glowup.html">Glow-Up 👑</a></li>
+            <li><a href="savefood.html">Save Food ♻</a></li>
+            <li><a href="dashboard.html" class="nav-cta">Restaurant Login</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- EXPLORER HERO -->
+    <section class="explorer-hero">
+        <div class="explorer-hero-bg">
+            <img src="food_grid_collage_1772185495502.png" alt="Explorer" />
+            <div class="explorer-overlay"></div>
+        </div>
+        <div class="explorer-hero-content">
+            <span class="eyebrow" style="color:var(--yellow)">🌍 World of Food</span>
+            <h1>Explore Every Craving</h1>
+            <p>Street food · Gourmet · Desserts · Asian · Italian · and more</p>
+            <!-- Search Bar -->
+            <div class="explorer-search">
+                <input type="text" id="explorerSearch" placeholder="Search dishes, cuisines, or vendors..."
+                    oninput="filterExplorer()" />
+                <button class="btn btn-primary" onclick="filterExplorer()">🔍 Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORY FILTERS -->
+    <section class="explorer-filters-section">
+        <div class="explorer-filters">
+            <div class="filter-scroll">
+                <button class="explorer-filter-btn active" onclick="filterByCategory(this,'all')">🍽 All</button>
+                <button class="explorer-filter-btn" onclick="filterByCategory(this,'street')">🌮 Street Food</button>
+                <button class="explorer-filter-btn" onclick="filterByCategory(this,'gourmet')">👑 Gourmet</button>
+                <button class="explorer-filter-btn" onclick="filterByCategory(this,'dessert')">🍫 Desserts</button>
+                <button class="explorer-filter-btn" onclick="filterByCategory(this,'asian')">🍜 Asian</button>
+                <button class="explorer-filter-btn" onclick="filterByCategory(this,'italian')">🍕 Italian</button>
+                <button class="explorer-filter-btn" onclick="filterByCategory(this,'seafood')">🐟 Seafood</button>
+            </div>
+            <div class="sort-row">
+                <label>Sort by:</label>
+                <select id="sortBy" onchange="filterExplorer()">
+                    <option value="rating">Rating</option>
+                    <option value="popular">Most Popular</option>
+                    <option value="new">Newest</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOD CARDS GRID -->
+    <section class="section explorer-grid-section" id="explorerSection">
+        <div class="section-header reveal">
+            <span class="eyebrow">Discover</span>
+            <h2>Today's Top Picks</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="explorer-grid" id="explorerGrid">
+
+            <div class="explorer-card" data-cat="street" data-rating="4.9" data-popular="1200">
+                <div class="explorer-img-wrap">
+                    <img src="street_food_banner_1772185562453.png" alt="Street Food" />
+                    <span class="explorer-badge badge">Street Food</span>
+                    <div class="explorer-overlay">
+                        <a href="roulette.html" class="btn btn-primary"
+                            style="padding:0.5rem 1.2rem;font-size:0.82rem">🎯 Spin This</a>
+                    </div>
+                </div>
+                <div class="explorer-body">
+                    <div class="explorer-rating">⭐ 4.9 <span class="rating-count">(1.2k reviews)</span></div>
+                    <h4>Night Market Noodles</h4>
+                    <p>Bold, spicy Asian noodles from street vendors — the soul food of night markets.</p>
+                    <div class="explorer-meta">
+                        <span>📍 0.8 km</span>
+                        <span>🕐 10–15 min</span>
+                        <span class="explorer-price">₹120</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explorer-card" data-cat="gourmet" data-rating="4.8" data-popular="890">
+                <div class="explorer-img-wrap">
+                    <img src="gourmet_dish1_1772185547777.png" alt="Gourmet Salmon" />
+                    <span class="explorer-badge badge" style="background:var(--yellow);color:var(--text)">Gourmet</span>
+                    <div class="explorer-overlay">
+                        <a href="glowup.html" class="btn btn-secondary"
+                            style="padding:0.5rem 1.2rem;font-size:0.82rem">✨ Glow-Up</a>
+                    </div>
+                </div>
+                <div class="explorer-body">
+                    <div class="explorer-rating">⭐ 4.8 <span class="rating-count">(890 reviews)</span></div>
+                    <h4>Seared Salmon Elegance</h4>
+                    <p>Michelin-quality salmon with beet reduction, edible flowers and microgreens.</p>
+                    <div class="explorer-meta">
+                        <span>📍 2.1 km</span>
+                        <span>🕐 30–40 min</span>
+                        <span class="explorer-price">₹850</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explorer-card" data-cat="dessert" data-rating="4.7" data-popular="756">
+                <div class="explorer-img-wrap">
+                    <img src="dessert_gourmet_1772185579560.png" alt="Chocolate Lava Cake" />
+                    <span class="explorer-badge badge" style="background:var(--green)">Dessert</span>
+                    <div class="explorer-overlay">
+                        <a href="savefood.html" class="btn btn-green" style="padding:0.5rem 1.2rem;font-size:0.82rem">♻
+                            Rescue Deal</a>
+                    </div>
+                </div>
+                <div class="explorer-body">
+                    <div class="explorer-rating">⭐ 4.7 <span class="rating-count">(756 reviews)</span></div>
+                    <h4>Lava Cake Royale</h4>
+                    <p>Dark chocolate lava cake with gold leaf, raspberry coulis and vanilla quenelle.</p>
+                    <div class="explorer-meta">
+                        <span>📍 1.5 km</span>
+                        <span>🕐 20 min</span>
+                        <span class="explorer-price">₹380</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explorer-card" data-cat="italian" data-rating="4.8" data-popular="1400">
+                <div class="explorer-img-wrap">
+                    <img src="rescue_food_card_1772185530115.png" alt="Margherita Pizza" />
+                    <span class="explorer-badge badge" style="background:#e63946">Italian</span>
+                    <div class="explorer-overlay">
+                        <a href="savefood.html" class="btn btn-primary"
+                            style="padding:0.5rem 1.2rem;font-size:0.82rem">♻ Rescue Deal</a>
+                    </div>
+                </div>
+                <div class="explorer-body">
+                    <div class="explorer-rating">⭐ 4.8 <span class="rating-count">(1.4k reviews)</span></div>
+                    <h4>Margherita Pizza</h4>
+                    <p>Wood-fired Neapolitan pizza with San Marzano tomatoes and fresh mozzarella.</p>
+                    <div class="explorer-meta">
+                        <span>📍 1.2 km</span>
+                        <span>🕐 25 min</span>
+                        <span class="explorer-price">₹480</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explorer-card" data-cat="asian" data-rating="5.0" data-popular="2100">
+                <div class="explorer-img-wrap">
+                    <img src="food_grid_collage_1772185495502.png" alt="Sushi Box" />
+                    <span class="explorer-badge badge" style="background:#457B9D">Asian</span>
+                    <span class="featured-tag">🔥 Trending</span>
+                    <div class="explorer-overlay">
+                        <a href="roulette.html" class="btn btn-primary"
+                            style="padding:0.5rem 1.2rem;font-size:0.82rem">🎯 Spin This</a>
+                    </div>
+                </div>
+                <div class="explorer-body">
+                    <div class="explorer-rating">⭐ 5.0 <span class="rating-count">(2.1k reviews)</span></div>
+                    <h4>Chef's Sushi Tasting Box</h4>
+                    <p>Omakase-style sushi selection curated daily by our master chef.</p>
+                    <div class="explorer-meta">
+                        <span>📍 0.6 km</span>
+                        <span>🕐 15 min</span>
+                        <span class="explorer-price">₹900</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explorer-card" data-cat="street" data-rating="4.6" data-popular="670">
+                <div class="explorer-img-wrap">
+                    <img src="glowup_featured_1772185477845.png" alt="Artisan Burger" />
+                    <span class="explorer-badge badge" style="background:var(--orange)">Street Food</span>
+                    <div class="explorer-overlay">
+                        <a href="glowup.html" class="btn btn-secondary"
+                            style="padding:0.5rem 1.2rem;font-size:0.82rem">✨ Glow-Up</a>
+                    </div>
+                </div>
+                <div class="explorer-body">
+                    <div class="explorer-rating">⭐ 4.6 <span class="rating-count">(670 reviews)</span></div>
+                    <h4>Artisan Smash Burger</h4>
+                    <p>Double smash patty with special sauce, pickled jalapeños, and toasted brioche bun.</p>
+                    <div class="explorer-meta">
+                        <span>📍 3.5 km</span>
+                        <span>🕐 20 min</span>
+                        <span class="explorer-price">₹320</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="text-center mt-4 reveal">
+            <button class="btn btn-primary" onclick="loadMore(this)">Load More Dishes</button>
+        </div>
+    </section>
+
+    <!-- VENDOR RADAR CTA -->
+    <section class="section vendor-cta-section reveal">
+        <div class="vendor-cta-card">
+            <div class="vendor-cta-icon">🗺</div>
+            <div>
+                <h3>Vendor Radar</h3>
+                <p>Find food vendors near you on an interactive map. Enable location for personalized results.</p>
+            </div>
+            <button class="btn btn-primary"
+                onclick="alert('🗺 Vendor Radar — Enable location to see vendors near you on the map!')">
+                Enable Location
+            </button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo" style="color:var(--yellow)">Flavor<span
+                        style="color:var(--orange)">Fumble</span></a>
+                <p>A cinematic food discovery platform combining exploration, gamification, creativity, and
+                    sustainability.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="roulette.html">Crave Roulette</a></li>
+                    <li><a href="glowup.html">Gourmet Glow-Up</a></li>
+                    <li><a href="savefood.html">Food Rescue</a></li>
+                    <li><a href="explorer.html">Food Explorer</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>For Business</h4>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 FlavorFumble. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="explorer.js"></script>
+</body>
+
+</html>

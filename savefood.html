@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Save Food – FlavorFumble</title>
+    <meta name="description"
+        content="Book discounted restaurant food near you before it goes to waste. Real-time countdowns, big savings, real impact." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="savefood.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled" id="navbar">
+        <a href="index.html" class="nav-logo" style="color:var(--orange)">Flavor<span>Fumble</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="explorer.html">Explore</a></li>
+            <li><a href="roulette.html">Spin 🎯</a></li>
+            <li><a href="glowup.html">Glow-Up 👑</a></li>
+            <li><a href="savefood.html" style="color:var(--green)">Save Food ♻</a></li>
+            <li><a href="dashboard.html" class="nav-cta">Restaurant Login</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="savefood-hero">
+        <div class="savefood-hero-bg">
+            <img src="food_grid_collage_1772185495502.png" alt="Food rescue" />
+            <div class="savefood-hero-overlay"></div>
+        </div>
+        <div class="savefood-hero-content">
+            <span class="eyebrow" style="color:var(--green)">♻ Sustainable Eating</span>
+            <h1>Save Food.<br />Save Money.<br />Save the Planet.</h1>
+            <p>Grab restaurant leftovers at up to 70% off before they go to waste.</p>
+            <div class="impact-counters">
+                <div class="impact-item">
+                    <span class="impact-num" id="mealsCounter">0</span>
+                    <span class="impact-label">Meals Rescued Today</span>
+                </div>
+                <div class="impact-item">
+                    <span class="impact-num" id="kgCounter">0</span>
+                    <span class="impact-label">kg CO₂ Saved</span>
+                </div>
+                <div class="impact-item">
+                    <span class="impact-num" id="savedCounter">₹0</span>
+                    <span class="impact-label">Total Saved by Users</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTERS -->
+    <section class="filters-bar">
+        <div class="filters-inner">
+            <div class="filter-group">
+                <label>🏙 Distance</label>
+                <select id="distFilter" onchange="applyFilters()">
+                    <option value="all">Any Distance</option>
+                    <option value="1">Within 1 km</option>
+                    <option value="3">Within 3 km</option>
+                    <option value="5">Within 5 km</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>💸 Min Discount</label>
+                <select id="discFilter" onchange="applyFilters()">
+                    <option value="0">Any Discount</option>
+                    <option value="30">30%+</option>
+                    <option value="50">50%+</option>
+                    <option value="60">60%+</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>🍽 Category</label>
+                <select id="catFilter" onchange="applyFilters()">
+                    <option value="all">All Categories</option>
+                    <option value="pizza">Pizza</option>
+                    <option value="asian">Asian</option>
+                    <option value="dessert">Dessert</option>
+                    <option value="burger">Burger</option>
+                </select>
+            </div>
+            <div class="filter-search">
+                <input type="text" id="searchFilter" placeholder="🔍 Search restaurants..." oninput="applyFilters()" />
+            </div>
+        </div>
+    </section>
+
+    <!-- RESCUE DEALS GRID -->
+    <section class="section" id="dealsSection">
+        <div class="section-header">
+            <span class="eyebrow">Live Deals</span>
+            <h2>Food Rescue Near You</h2>
+            <div class="divider"></div>
+            <p>All deals are live and expiring soon. Book before the timer hits zero!</p>
+        </div>
+
+        <div class="deals-grid" id="dealsGrid">
+
+            <div class="deal-card" data-cat="pizza" data-dist="1.2" data-disc="50">
+                <div class="deal-img-wrap">
+                    <img src="rescue_food_card_1772185530115.png" alt="Margherita Pizza" />
+                    <span class="badge">50% OFF</span>
+                </div>
+                <div class="deal-body">
+                    <div class="deal-restaurant-row">
+                        <div class="deal-restaurant-info">
+                            <span class="restaurant-name">🍕 Bella Italia</span>
+                            <span class="deal-distance">📍 1.2 km away</span>
+                        </div>
+                        <span class="deal-rating">⭐ 4.8</span>
+                    </div>
+                    <h4 class="deal-name">Margherita Pizza</h4>
+                    <div class="deal-price-row">
+                        <span class="original-price">₹480</span>
+                        <span class="disco-price">₹240</span>
+                    </div>
+                    <div class="deal-footer">
+                        <div class="deal-meta">
+                            <span class="quantity-left">🍱 4 left</span>
+                            <span class="countdown" data-seconds="8134">02:15:34</span>
+                        </div>
+                        <button class="btn btn-primary book-btn" style="padding:0.6rem 1.4rem;font-size:0.85rem"
+                            onclick="bookDeal(this,'Margherita Pizza – Bella Italia')">
+                            Reserve Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deal-card deal-card--featured" data-cat="asian" data-dist="0.8" data-disc="60">
+                <div class="deal-img-wrap">
+                    <img src="street_food_banner_1772185562453.png" alt="Street Food Bundle" />
+                    <span class="badge">60% OFF</span>
+                    <span class="featured-tag">⭐ Most Saved</span>
+                </div>
+                <div class="deal-body">
+                    <div class="deal-restaurant-row">
+                        <div class="deal-restaurant-info">
+                            <span class="restaurant-name">🍜 Street Spice Co.</span>
+                            <span class="deal-distance">📍 0.8 km away</span>
+                        </div>
+                        <span class="deal-rating">⭐ 4.9</span>
+                    </div>
+                    <h4 class="deal-name">Night Market Bundle</h4>
+                    <div class="deal-price-row">
+                        <span class="original-price">₹650</span>
+                        <span class="disco-price">₹260</span>
+                    </div>
+                    <div class="deal-footer">
+                        <div class="deal-meta">
+                            <span class="quantity-left">🍱 7 left</span>
+                            <span class="countdown" data-seconds="4930">01:22:10</span>
+                        </div>
+                        <button class="btn btn-green book-btn" style="padding:0.6rem 1.4rem;font-size:0.85rem"
+                            onclick="bookDeal(this,'Night Market Bundle – Street Spice Co.')">
+                            Reserve Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deal-card" data-cat="dessert" data-dist="2.1" data-disc="40">
+                <div class="deal-img-wrap">
+                    <img src="dessert_gourmet_1772185579560.png" alt="Lava Cake" />
+                    <span class="badge">40% OFF</span>
+                </div>
+                <div class="deal-body">
+                    <div class="deal-restaurant-row">
+                        <div class="deal-restaurant-info">
+                            <span class="restaurant-name">🍫 Patisserie Noir</span>
+                            <span class="deal-distance">📍 2.1 km away</span>
+                        </div>
+                        <span class="deal-rating">⭐ 4.7</span>
+                    </div>
+                    <h4 class="deal-name">Lava Cake Set (×2)</h4>
+                    <div class="deal-price-row">
+                        <span class="original-price">₹380</span>
+                        <span class="disco-price">₹228</span>
+                    </div>
+                    <div class="deal-footer">
+                        <div class="deal-meta">
+                            <span class="quantity-left">🍱 2 left</span>
+                            <span class="countdown" data-seconds="2580">00:43:00</span>
+                        </div>
+                        <button class="btn btn-primary book-btn" style="padding:0.6rem 1.4rem;font-size:0.85rem"
+                            onclick="bookDeal(this,'Lava Cake Set – Patisserie Noir')">
+                            Reserve Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deal-card" data-cat="burger" data-dist="3.5" data-disc="55">
+                <div class="deal-img-wrap">
+                    <img src="glowup_featured_1772185477845.png" alt="Gourmet Burger" />
+                    <span class="badge">55% OFF</span>
+                </div>
+                <div class="deal-body">
+                    <div class="deal-restaurant-row">
+                        <div class="deal-restaurant-info">
+                            <span class="restaurant-name">🍔 Flame & Bun</span>
+                            <span class="deal-distance">📍 3.5 km away</span>
+                        </div>
+                        <span class="deal-rating">⭐ 4.6</span>
+                    </div>
+                    <h4 class="deal-name">Artisan Burger Combo</h4>
+                    <div class="deal-price-row">
+                        <span class="original-price">₹520</span>
+                        <span class="disco-price">₹234</span>
+                    </div>
+                    <div class="deal-footer">
+                        <div class="deal-meta">
+                            <span class="quantity-left">🍱 5 left</span>
+                            <span class="countdown" data-seconds="6450">01:47:30</span>
+                        </div>
+                        <button class="btn btn-primary book-btn" style="padding:0.6rem 1.4rem;font-size:0.85rem"
+                            onclick="bookDeal(this,'Artisan Burger Combo – Flame & Bun')">
+                            Reserve Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deal-card" data-cat="asian" data-dist="1.5" data-disc="70">
+                <div class="deal-img-wrap">
+                    <img src="food_grid_collage_1772185495502.png" alt="Sushi box" />
+                    <span class="badge">70% OFF</span>
+                    <span class="featured-tag urgent-tag">⏳ Last Chance!</span>
+                </div>
+                <div class="deal-body">
+                    <div class="deal-restaurant-row">
+                        <div class="deal-restaurant-info">
+                            <span class="restaurant-name">🍱 Sakura Kitchen</span>
+                            <span class="deal-distance">📍 1.5 km away</span>
+                        </div>
+                        <span class="deal-rating">⭐ 5.0</span>
+                    </div>
+                    <h4 class="deal-name">Chef's Tasting Box</h4>
+                    <div class="deal-price-row">
+                        <span class="original-price">₹900</span>
+                        <span class="disco-price">₹270</span>
+                    </div>
+                    <div class="deal-footer">
+                        <div class="deal-meta">
+                            <span class="quantity-left">🍱 1 left</span>
+                            <span class="countdown urgent-countdown" data-seconds="720">00:12:00</span>
+                        </div>
+                        <button class="btn btn-primary book-btn" style="padding:0.6rem 1.4rem;font-size:0.85rem"
+                            onclick="bookDeal(this,'Chef\'s Tasting Box – Sakura Kitchen')">
+                            Reserve Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deal-card" data-cat="pizza" data-dist="4.0" data-disc="35">
+                <div class="deal-img-wrap">
+                    <img src="gourmet_dish1_1772185547777.png" alt="Salmon meal" />
+                    <span class="badge">35% OFF</span>
+                </div>
+                <div class="deal-body">
+                    <div class="deal-restaurant-row">
+                        <div class="deal-restaurant-info">
+                            <span class="restaurant-name">🐟 Harbor Grill</span>
+                            <span class="deal-distance">📍 4.0 km away</span>
+                        </div>
+                        <span class="deal-rating">⭐ 4.5</span>
+                    </div>
+                    <h4 class="deal-name">Salmon Dinner Set</h4>
+                    <div class="deal-price-row">
+                        <span class="original-price">₹750</span>
+                        <span class="disco-price">₹487</span>
+                    </div>
+                    <div class="deal-footer">
+                        <div class="deal-meta">
+                            <span class="quantity-left">🍱 3 left</span>
+                            <span class="countdown" data-seconds="9900">02:45:00</span>
+                        </div>
+                        <button class="btn btn-primary book-btn" style="padding:0.6rem 1.4rem;font-size:0.85rem"
+                            onclick="bookDeal(this,'Salmon Dinner Set – Harbor Grill')">
+                            Reserve Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BOOKING MODAL -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('bookingModal')">✕</button>
+            <h3 style="margin-bottom:0.3rem">📋 Reserve Your Deal</h3>
+            <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:1.2rem" id="bookingItemName">Margherita
+                Pizza — Bella Italia</p>
+
+            <!-- Price Preview -->
+            <div class="booking-price-bar">
+                <div class="bpb-item">
+                    <span class="bpb-label">Price each</span>
+                    <span class="bpb-val" id="bookPriceEach">₹240</span>
+                </div>
+                <div class="bpb-item">
+                    <span class="bpb-label">You save</span>
+                    <span class="bpb-val" style="color:var(--green)" id="bookSavesEach">₹240 per item</span>
+                </div>
+            </div>
+
+            <!-- Quantity Stepper -->
+            <div class="qty-stepper-row">
+                <span class="qty-label">Quantity</span>
+                <div class="qty-stepper">
+                    <button class="qty-btn" id="qtyMinus" onclick="updateBookingQty(-1)">−</button>
+                    <span class="qty-val" id="bookQtyVal">1</span>
+                    <button class="qty-btn" id="qtyPlus" onclick="updateBookingQty(1)">+</button>
+                </div>
+                <span class="qty-total">Total: <strong id="bookTotal">₹240</strong></span>
+            </div>
+
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="bookName" placeholder="Full name" />
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="bookPhone" placeholder="+91 9876543210" />
+            </div>
+            <div class="form-group">
+                <label>Pickup Time</label>
+                <select id="bookTime">
+                    <option>ASAP – I'll be there!</option>
+                    <option>Within 30 mins</option>
+                    <option>Within 1 hour</option>
+                    <option>Within 2 hours</option>
+                </select>
+            </div>
+            <button class="btn btn-green" style="width:100%;margin-top:0.5rem" onclick="confirmBooking()">✅ Confirm
+                Reservation</button>
+        </div>
+    </div>
+
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal-overlay" id="bookSuccessModal">
+        <div class="modal" style="text-align:center">
+            <button class="modal-close" onclick="closeModal('bookSuccessModal')">✕</button>
+            <div style="font-size:3.5rem;margin-bottom:1rem">✅</div>
+            <h2 style="font-size:1.7rem;margin-bottom:0.4rem">Reservation Confirmed!</h2>
+            <p style="color:var(--text-muted);margin-bottom:0.3rem" id="confirmedMeal">Margherita Pizza × 1</p>
+            <p style="color:var(--green);font-weight:700;font-size:1rem;margin-bottom:1.5rem" id="confSaved">You saved
+                ₹240! 🎉</p>
+            <div class="confirmation-box">
+                <div class="conf-row"><span>Booking ID</span><strong id="confId">#FF2026-001</strong></div>
+                <div class="conf-row"><span>Amount Paid</span><strong id="confTotal"
+                        style="color:var(--green)">₹240</strong></div>
+                <div class="conf-row"><span>Status</span><strong style="color:var(--green)">Confirmed ✓</strong></div>
+                <div class="conf-row"><span>Instructions</span><strong style="font-size:0.8rem">Show this ID at the
+                        restaurant.</strong></div>
+            </div>
+            <button class="btn btn-primary" onclick="closeModal('bookSuccessModal')"
+                style="width:100%;margin-top:1.5rem">Done</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo" style="color:var(--yellow)">Flavor<span
+                        style="color:var(--orange)">Fumble</span></a>
+                <p>A cinematic food discovery platform combining exploration, gamification, creativity, and
+                    sustainability.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="roulette.html">Crave Roulette</a></li>
+                    <li><a href="glowup.html">Gourmet Glow-Up</a></li>
+                    <li><a href="savefood.html">Food Rescue</a></li>
+                    <li><a href="explorer.html">Food Explorer</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>For Business</h4>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 FlavorFumble. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="savefood.js"></script>
+</body>
+
+</html>

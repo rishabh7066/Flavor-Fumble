@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flavor Fumble – Explore. Spin. Plate. Save.</title>
+  <meta name="description" content="Flavor Fumble is a cinematic food discovery platform combining gamification, community creativity, and food waste reduction. Spin your craving, glow up your dish, and rescue food near you." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">Flavor<span>Fumble</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explorer.html">Explore</a></li>
+      <li><a href="roulette.html">Spin 🎯</a></li>
+      <li><a href="glowup.html">Glow-Up 👑</a></li>
+      <li><a href="savefood.html">Save Food ♻</a></li>
+      <li><a href="dashboard.html" class="nav-cta">Restaurant Login</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="hero_food_bg_1772185443267.png" alt="Cinematic food photography hero" class="hero-bg-img" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">🌟 New  &nbsp;·&nbsp; The Food Discovery Platform</div>
+      <h1 class="hero-title">
+        Lost in Hunger?<br/>
+        <span class="hero-accent">Spin Your Craving.</span>
+      </h1>
+      <p class="hero-subtitle">Explore · Plate · Save · Discover food like never before</p>
+      <div class="hero-btns">
+        <a href="roulette.html" class="btn btn-primary"><span>🎯</span> Spin the Crave</a>
+        <a href="explorer.html" class="btn btn-outline"><span>🔥</span> Explore Street Food</a>
+        <a href="savefood.html" class="btn btn-secondary"><span>♻</span> Save Food Near Me</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-num">12K+</span>
+          <span class="stat-label">Dishes Discovered</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-num">3.4K</span>
+          <span class="stat-label">Glow-Ups Posted</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-num">800+</span>
+          <span class="stat-label">Meals Rescued</span>
+        </div>
+      </div>
+    </div>
+    <a href="#features" class="hero-scroll">
+      <div class="scroll-indicator">
+        <span>Scroll</span>
+        <div class="scroll-arrow">↓</div>
+      </div>
+    </a>
+  </section>
+
+  <!-- ===================== FEATURE GRID (Magazine Layout) ===================== -->
+  <section class="section" id="features">
+    <div class="section-header reveal">
+      <span class="eyebrow">Our Features</span>
+      <h2>Three Ways to Experience Food</h2>
+      <div class="divider"></div>
+      <p>Gamify your hunger, elevate your plating, and rescue meals before they're gone.</p>
+    </div>
+    <div class="magazine-grid reveal">
+      <!-- Large Feature Card: Crave Roulette -->
+      <div class="feature-card feature-card--large" id="feat-roulette">
+        <div class="feature-card-img-wrap">
+          <img src="roulette_wheel_1772185461508.png" alt="Crave Roulette Wheel" class="feature-img" />
+          <div class="feature-img-overlay"></div>
+        </div>
+        <div class="feature-card-content">
+          <span class="card-tag">🎯 Gamified</span>
+          <h3>Crave Roulette</h3>
+          <p>Can't decide what to eat? Spin the wheel and let fate choose your next obsession — then find it near you.</p>
+          <a href="roulette.html" class="btn btn-primary">Spin Now</a>
+        </div>
+      </div>
+      <!-- Right Stack: Two Small Cards -->
+      <div class="feature-card-stack">
+        <div class="feature-card feature-card--small" id="feat-glowup">
+          <div class="feature-card-img-wrap">
+            <img src="gourmet_dish1_1772185547777.png" alt="Gourmet Glow-Up" class="feature-img" />
+            <div class="feature-img-overlay"></div>
+          </div>
+          <div class="feature-card-content">
+            <span class="card-tag">👑 Community</span>
+            <h3>Gourmet Glow-Up</h3>
+            <p>Transform ordinary street food into 5-star plated art. Share your masterpiece.</p>
+            <a href="glowup.html" class="btn btn-secondary">Post Glow-Up</a>
+          </div>
+        </div>
+        <div class="feature-card feature-card--small" id="feat-rescue">
+          <div class="feature-card-img-wrap">
+            <img src="rescue_food_card_1772185530115.png" alt="Food Rescue Deals" class="feature-img" />
+            <div class="feature-img-overlay"></div>
+          </div>
+          <div class="feature-card-content">
+            <span class="card-tag" style="color:var(--green)">♻ Sustainable</span>
+            <h3>Food Rescue Deals</h3>
+            <p>Grab restaurant leftovers at massive discounts. Save money and the planet.</p>
+            <a href="savefood.html" class="btn btn-green">Find Deals</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TRENDING GLOW-UPS ===================== -->
+  <section class="section trending-section" id="trending">
+    <div class="section-header reveal">
+      <span class="eyebrow">Community</span>
+      <h2>Trending Glow-Ups</h2>
+      <div class="divider"></div>
+      <p>From street to chic — see what the community is plating today.</p>
+    </div>
+    <div class="trending-grid reveal">
+      <div class="trending-card">
+        <div class="trending-img-wrap">
+          <img src="gourmet_dish1_1772185547777.png" alt="Salmon Glow-Up" />
+          <div class="trending-overlay">
+            <button class="like-btn" onclick="toggleLike(this)"><span class="heart">❤️</span> <span class="like-count">284</span></button>
+          </div>
+        </div>
+        <div class="trending-info">
+          <div class="trending-user">
+            <div class="avatar">SC</div>
+            <div>
+              <span class="user-name">@sanchezchef</span>
+              <span class="dish-title">Seared Salmon Elegance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="trending-card trending-card--tall">
+        <div class="trending-img-wrap">
+          <img src="dessert_gourmet_1772185579560.png" alt="Dessert Glow-Up" />
+          <div class="trending-overlay">
+            <button class="like-btn" onclick="toggleLike(this)"><span class="heart">❤️</span> <span class="like-count">512</span></button>
+          </div>
+        </div>
+        <div class="trending-info">
+          <div class="trending-user">
+            <div class="avatar" style="background:var(--yellow);color:var(--text)">MD</div>
+            <div>
+              <span class="user-name">@mdesserts</span>
+              <span class="dish-title">Lava Cake Royale</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="trending-card">
+        <div class="trending-img-wrap">
+          <img src="glowup_featured_1772185477845.png" alt="Burger Glow-Up" />
+          <div class="trending-overlay">
+            <button class="like-btn" onclick="toggleLike(this)"><span class="heart">❤️</span> <span class="like-count">193</span></button>
+          </div>
+        </div>
+        <div class="trending-info">
+          <div class="trending-user">
+            <div class="avatar" style="background:var(--green)">KJ</div>
+            <div>
+              <span class="user-name">@kitchenjamez</span>
+              <span class="dish-title">Artisan Burger Glow</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="trending-card trending-card--tall">
+        <div class="trending-img-wrap">
+          <img src="food_grid_collage_1772185495502.png" alt="Multi Cuisine" />
+          <div class="trending-overlay">
+            <button class="like-btn" onclick="toggleLike(this)"><span class="heart">❤️</span> <span class="like-count">377</span></button>
+          </div>
+        </div>
+        <div class="trending-info">
+          <div class="trending-user">
+            <div class="avatar" style="background:#e63946;color:white">TL</div>
+            <div>
+              <span class="user-name">@tastelens</span>
+              <span class="dish-title">World Cuisine Collage</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4 reveal">
+      <a href="glowup.html" class="btn btn-primary">See All Glow-Ups</a>
+    </div>
+  </section>
+
+  <!-- ===================== LIVE RESCUE DEALS ===================== -->
+  <section class="section rescue-section" id="rescue">
+    <div class="section-header reveal">
+      <span class="eyebrow">♻ Food Rescue</span>
+      <h2>Live Rescue Deals Near You</h2>
+      <div class="divider"></div>
+      <p>Limited time. Big discounts. Real impact. Book before the timer runs out.</p>
+    </div>
+    <div class="rescue-grid reveal">
+      <div class="rescue-card">
+        <div class="rescue-img-wrap">
+          <img src="rescue_food_card_1772185530115.png" alt="Margherita Pizza" />
+          <span class="badge rescue-badge">50% OFF</span>
+        </div>
+        <div class="rescue-body">
+          <div class="rescue-restaurant">
+            <span class="restaurant-icon">🍕</span>
+            <div>
+              <span class="restaurant-name">Bella Italia</span>
+              <div class="rescue-tags">
+                <span class="tag-pill green">Pizza</span>
+                <span class="tag-pill green">Italian</span>
+              </div>
+            </div>
+          </div>
+          <h4>Margherita Pizza</h4>
+          <div class="rescue-footer">
+            <div class="rescue-meta">
+              <span class="quantity-left">🍱 Qty: 4 left</span>
+              <span class="countdown" data-seconds="8134">02:15:34</span>
+            </div>
+            <a href="savefood.html" class="btn btn-primary" style="padding:0.6rem 1.4rem;font-size:0.85rem">Reserve Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="rescue-card rescue-card--featured">
+        <div class="rescue-img-wrap">
+          <img src="street_food_banner_1772185562453.png" alt="Street Food Bundle" />
+          <span class="badge rescue-badge">60% OFF</span>
+          <div class="featured-tag">⭐ Most Saved</div>
+        </div>
+        <div class="rescue-body">
+          <div class="rescue-restaurant">
+            <span class="restaurant-icon">🍜</span>
+            <div>
+              <span class="restaurant-name">Street Spice Co.</span>
+              <div class="rescue-tags">
+                <span class="tag-pill green">Street Food</span>
+                <span class="tag-pill green">Asian</span>
+              </div>
+            </div>
+          </div>
+          <h4>Night Market Bundle</h4>
+          <div class="rescue-footer">
+            <div class="rescue-meta">
+              <span class="quantity-left">🍱 Qty: 7 left</span>
+              <span class="countdown" data-seconds="4930">01:22:10</span>
+            </div>
+            <a href="savefood.html" class="btn btn-green" style="padding:0.6rem 1.4rem;font-size:0.85rem">Reserve Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="rescue-card">
+        <div class="rescue-img-wrap">
+          <img src="dessert_gourmet_1772185579560.png" alt="Chocolate Lava Cake" />
+          <span class="badge rescue-badge">40% OFF</span>
+        </div>
+        <div class="rescue-body">
+          <div class="rescue-restaurant">
+            <span class="restaurant-icon">🍫</span>
+            <div>
+              <span class="restaurant-name">Patisserie Noir</span>
+              <div class="rescue-tags">
+                <span class="tag-pill green">Dessert</span>
+                <span class="tag-pill green">French</span>
+              </div>
+            </div>
+          </div>
+          <h4>Lava Cake Set (×2)</h4>
+          <div class="rescue-footer">
+            <div class="rescue-meta">
+              <span class="quantity-left">🍱 Qty: 2 left</span>
+              <span class="countdown" data-seconds="2580">00:43:00</span>
+            </div>
+            <a href="savefood.html" class="btn btn-primary" style="padding:0.6rem 1.4rem;font-size:0.85rem">Reserve Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4 reveal">
+      <a href="savefood.html" class="btn btn-green">View All Rescue Deals</a>
+    </div>
+  </section>
+
+  <!-- ===================== STREET FOOD CTA ===================== -->
+  <section class="section street-cta reveal" id="street">
+    <div class="street-cta-inner">
+      <img src="street_food_banner_1772185562453.png" alt="Street Food Market" class="street-bg" />
+      <div class="street-overlay"></div>
+      <div class="street-content">
+        <span class="eyebrow" style="color:var(--yellow)">Food Explorer</span>
+        <h2 style="color:white;font-size:clamp(2rem,4vw,3rem)">Dive Into the Street Food World</h2>
+        <p style="color:rgba(255,255,255,0.8);max-width:500px;margin:1rem auto 2rem">Filter by flavor, cuisine, distance, and more. Find your perfect bite from vendors near you.</p>
+        <a href="explorer.html" class="btn btn-primary">Explore Food Now 🔥</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="color:var(--yellow)">Flavor<span style="color:var(--orange)">Fumble</span></a>
+        <p>A cinematic food discovery platform combining exploration, gamification, creativity, and sustainability.</p>
+        <div class="social-links">
+          <a href="#" title="Instagram">📸</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="TikTok">🎵</a>
+          <a href="#" title="YouTube">▶️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="roulette.html">Crave Roulette</a></li>
+          <li><a href="glowup.html">Gourmet Glow-Up</a></li>
+          <li><a href="savefood.html">Food Rescue</a></li>
+          <li><a href="explorer.html">Food Explorer</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>For Business</h4>
+        <ul>
+          <li><a href="dashboard.html">Restaurant Dashboard</a></li>
+          <li><a href="#">List Leftovers</a></li>
+          <li><a href="#">Vendor Profile</a></li>
+          <li><a href="#">Analytics</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FlavorFumble. All rights reserved. Made with ❤️ for food lovers.</p>
+      <div class="social-links">
+        <a href="#">🌐</a>
+        <a href="#">📧</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

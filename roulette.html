@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crave Roulette – FlavorFumble</title>
+    <meta name="description"
+        content="Spin the Crave Roulette wheel and let fate pick your next meal. Get a hyper-specific food + flavor + cuisine combo, then find a vendor or get a quick recipe." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="roulette.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled" id="navbar">
+        <a href="index.html" class="nav-logo" style="color:var(--orange)">Flavor<span>Fumble</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="explorer.html">Explore</a></li>
+            <li><a href="roulette.html" style="color:var(--orange)">Spin 🎯</a></li>
+            <li><a href="glowup.html">Glow-Up 👑</a></li>
+            <li><a href="savefood.html">Save Food ♻</a></li>
+            <li><a href="dashboard.html" class="nav-cta">Restaurant Login</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- ROULETTE HERO -->
+    <section class="roulette-page">
+        <div class="roulette-bg">
+            <img src="street_food_banner_1772185562453.png" alt="Food background" class="roulette-bg-img" />
+            <div class="roulette-overlay"></div>
+        </div>
+
+        <div class="roulette-container">
+            <div class="roulette-header">
+                <span class="eyebrow" style="color:var(--yellow)">🎯 Gamified Food Discovery</span>
+                <h1 class="roulette-title">Spin Your Craving</h1>
+                <p>One spin. Hyper-specific combo. Your next obsession.</p>
+            </div>
+
+            <!-- SLOT MACHINE COMBO PREVIEW -->
+            <div class="slot-machine">
+                <div class="slot-col">
+                    <div class="slot-label">Food Type</div>
+                    <div class="slot-value" id="slotFood">Street Food</div>
+                </div>
+                <div class="slot-plus">+</div>
+                <div class="slot-col">
+                    <div class="slot-label">Flavor</div>
+                    <div class="slot-value" id="slotFlavor">Spicy 🌶</div>
+                </div>
+                <div class="slot-plus">+</div>
+                <div class="slot-col">
+                    <div class="slot-label">Cuisine</div>
+                    <div class="slot-value" id="slotCuisine">Mexican 🇲🇽</div>
+                </div>
+            </div>
+
+            <!-- THE WHEEL -->
+            <div class="wheel-wrapper">
+                <div class="wheel-spotlight"></div>
+                <canvas id="rouletteCanvas" width="480" height="480"></canvas>
+                <div class="wheel-center-btn" id="spinBtn" onclick="spinWheel();startSlotPreview();">
+                    <span class="spin-icon">🎯</span>
+                    <span class="spin-label">SPIN</span>
+                </div>
+                <div class="wheel-pointer">▼</div>
+            </div>
+
+            <p class="spin-hint">Each spin picks a random Food Type · Flavor · Cuisine · Situation combo!</p>
+        </div>
+    </section>
+
+    <!-- RESULT MODAL -->
+    <div class="modal-overlay" id="resultModal">
+        <div class="result-modal">
+            <button class="modal-close" onclick="closeModal('resultModal')">✕</button>
+            <div class="result-glow"></div>
+
+            <div class="result-emoji" id="resultEmoji">🍜</div>
+            <span class="result-eyebrow">Your Crave Combo is…</span>
+            <h2 class="result-title" id="resultTitle">Spicy Street Noodles</h2>
+            <p class="result-subtitle" id="resultSubtitle">Hot & Bold · Street Food · Asian</p>
+            <p class="result-hook" id="resultHook">Rich pork bone broth, burnt garlic oil, soft boiled egg. A bowl that
+                hits the soul.</p>
+
+            <div class="result-tags" id="resultTags">
+                <span class="tag-pill">🌶 Spicy</span>
+                <span class="tag-pill">🍜 Street Food</span>
+                <span class="tag-pill">🌏 Asian</span>
+            </div>
+
+            <!-- Vendor Card -->
+            <div class="vendor-card" id="vendorCard">
+                <div class="vendor-img-wrap">
+                    <img id="suggestionImg" src="street_food_banner_1772185562453.png" alt="Suggestion" />
+                </div>
+                <div class="vendor-info">
+                    <div class="vendor-top">
+                        <span class="vendor-name" id="vendorName">Street Spice Co.</span>
+                        <span class="vendor-rating" id="vendorRating">⭐ 4.9</span>
+                    </div>
+                    <div class="vendor-meta">
+                        <span id="vendorDist">📍 0.8 km away</span>
+                        <span id="vendorWait">⏱ 10 min</span>
+                        <span class="vendor-open">🟢 Open Now</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-btns">
+                <a href="savefood.html" class="btn btn-green" style="flex:1">📍 Find Vendor Near Me</a>
+                <button class="btn btn-secondary" style="flex:1" onclick="openRecipeModal()">📖 Quick Recipe</button>
+            </div>
+
+            <button class="spin-again-btn" onclick="spinAgain()">🔄 Spin Again</button>
+        </div>
+    </div>
+
+    <!-- RECIPE MODAL -->
+    <div class="modal-overlay" id="recipeModal">
+        <div class="recipe-modal">
+            <button class="modal-close" onclick="closeModal('recipeModal')">✕</button>
+            <div class="recipe-header">
+                <span class="eyebrow">Quick Recipe</span>
+                <h2 id="recipeTitle">Quick Tonkotsu-Style Ramen</h2>
+                <div class="recipe-meta">
+                    <span class="recipe-meta-badge">⏱ <span id="recipeTime">20 min</span></span>
+                    <span class="recipe-meta-badge">🎯 <span id="recipeDiff">Easy</span></span>
+                </div>
+            </div>
+
+            <div class="recipe-body">
+                <div class="recipe-col">
+                    <h4 class="recipe-section-title">🛒 Ingredients</h4>
+                    <ul class="recipe-ingredients" id="recipeIngredients">
+                    </ul>
+                </div>
+                <div class="recipe-col">
+                    <h4 class="recipe-section-title">👨‍🍳 Steps</h4>
+                    <ol class="recipe-steps" id="recipeSteps">
+                    </ol>
+                </div>
+            </div>
+
+            <div class="recipe-footer">
+                <button class="btn btn-primary" onclick="spinAgain()" style="flex:1">🔄 Spin Another Combo</button>
+                <a href="glowup.html" class="btn btn-outline" style="flex:1;color:var(--text);border-color:#E8E4DD">✨
+                    Post Your Glow-Up</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="section how-it-works">
+        <div class="section-header reveal">
+            <span class="eyebrow">How It Works</span>
+            <h2>From Fumble to Feast in 3 Spins</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="steps-grid reveal">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <div class="step-icon">🎡</div>
+                <h4>Spin the Wheel</h4>
+                <p>The animated wheel randomly selects a <strong>Food Type</strong>, <strong>Flavor Profile</strong>,
+                    <strong>Cuisine</strong>, and <strong>Situation</strong> — all at once.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <div class="step-icon">🎯</div>
+                <h4>Get Your Combo</h4>
+                <p>A hyper-specific result pops up: e.g. <em>"Spicy Birria Tacos — Midnight Craving, Mexican Street
+                        Food."</em> Your stomach knows.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <div class="step-icon">🗺</div>
+                <h4>Find or Cook</h4>
+                <p>Tap <strong>Find Vendor</strong> to see the nearest restaurant match, or <strong>Quick
+                        Recipe</strong> to make it yourself in under 30 minutes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPULAR SPIN RESULTS -->
+    <section class="section recipe-showcase" style="background:#F8F5EF">
+        <div class="section-header reveal">
+            <span class="eyebrow">Top Results</span>
+            <h2>Most Spun Combos Today</h2>
+            <div class="divider"></div>
+            <p>The combos people just can't stop spinning.</p>
+        </div>
+        <div class="spin-results-grid reveal">
+            <div class="spin-result-card"
+                onclick="showCombo('🌮','Spicy Birria Street Tacos','Bold & Fiery · Street Food · Mexican','street_food_banner_1772185562453.png')">
+                <div class="src-image"><img src="street_food_banner_1772185562453.png" alt="Birria Tacos" /></div>
+                <div class="src-body">
+                    <span class="src-combo">🌶 Spicy · 🌮 Street Food · 🇲🇽 Mexican</span>
+                    <h4>Spicy Birria Street Tacos</h4>
+                    <p>Slow braised beef + consommé dip. Dangerous.</p>
+                    <span class="src-count">🎡 Spun 2,143 times today</span>
+                </div>
+            </div>
+            <div class="spin-result-card"
+                onclick="showCombo('🍜','Volcanic Tonkotsu Ramen','Hot & Umami · Street Food · Japanese','street_food_banner_1772185562453.png')">
+                <div class="src-image"><img src="street_food_banner_1772185562453.png" alt="Ramen" /></div>
+                <div class="src-body">
+                    <span class="src-combo">🍜 Street · 🔥 Smoky · 🇯🇵 Japanese</span>
+                    <h4>Volcanic Tonkotsu Ramen</h4>
+                    <p>Rich pork bone broth + burnt garlic oil.</p>
+                    <span class="src-count">🎡 Spun 1,876 times today</span>
+                </div>
+            </div>
+            <div class="spin-result-card"
+                onclick="showCombo('🍫','Dark Chocolate Lava Cake','Sweet & Decadent · Dessert · French','dessert_gourmet_1772185579560.png')">
+                <div class="src-image"><img src="dessert_gourmet_1772185579560.png" alt="Lava Cake" /></div>
+                <div class="src-body">
+                    <span class="src-combo">🍫 Dessert · 🍯 Sweet · 🇫🇷 French</span>
+                    <h4>Dark Chocolate Lava Cake</h4>
+                    <p>Molten core, gold leaf crown. Pure sin.</p>
+                    <span class="src-count">🎡 Spun 987 times today</span>
+                </div>
+            </div>
+            <div class="spin-result-card"
+                onclick="showCombo('🐟','Omakase Sushi Platter','Fresh & Crunchy · Gourmet Seafood · Japanese','food_grid_collage_1772185495502.png')">
+                <div class="src-image"><img src="food_grid_collage_1772185495502.png" alt="Sushi" /></div>
+                <div class="src-body">
+                    <span class="src-combo">🐟 Seafood · 😮‍💨 Umami · 🇯🇵 Japanese</span>
+                    <h4>Omakase Sushi Platter</h4>
+                    <p>Chef-curated nigiri. A journey in 8 bites.</p>
+                    <span class="src-count">🎡 Spun 756 times today</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo" style="color:var(--yellow)">Flavor<span
+                        style="color:var(--orange)">Fumble</span></a>
+                <p>A cinematic food discovery platform combining exploration, gamification, creativity, and
+                    sustainability.</p>
+                <div class="social-links">
+                    <a href="#" title="Instagram">📸</a>
+                    <a href="#" title="Twitter">🐦</a>
+                    <a href="#" title="TikTok">🎵</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="roulette.html">Crave Roulette</a></li>
+                    <li><a href="glowup.html">Gourmet Glow-Up</a></li>
+                    <li><a href="savefood.html">Food Rescue</a></li>
+                    <li><a href="explorer.html">Food Explorer</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>For Business</h4>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="#">List Leftovers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 FlavorFumble. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="roulette.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gourmet Glow-Up – FlavorFumble</title>
+    <meta name="description"
+        content="Transform ordinary street food into 5-star plated art. Upload your glow-up, inspire the community." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="glowup.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled" id="navbar">
+        <a href="index.html" class="nav-logo" style="color:var(--orange)">Flavor<span>Fumble</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="explorer.html">Explore</a></li>
+            <li><a href="roulette.html">Spin 🎯</a></li>
+            <li><a href="glowup.html" style="color:var(--orange)">Glow-Up 👑</a></li>
+            <li><a href="savefood.html">Save Food ♻</a></li>
+            <li><a href="dashboard.html" class="nav-cta">Restaurant Login</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="glowup-hero">
+        <div class="glowup-hero-bg">
+            <img src="gourmet_dish1_1772185547777.png" alt="Gourmet dish" />
+            <div class="glowup-hero-overlay"></div>
+        </div>
+        <div class="glowup-hero-content">
+            <span class="eyebrow" style="color:var(--yellow)">👑 Community Feature</span>
+            <h1>From Street to Chic.</h1>
+            <p>Upload your food glow-up and inspire thousands worldwide.</p>
+            <button class="btn btn-primary"
+                onclick="document.getElementById('uploadSection').scrollIntoView({behavior:'smooth'})">
+                ✨ Post Your Glow-Up
+            </button>
+        </div>
+    </section>
+
+    <!-- UPLOAD SECTION -->
+    <section class="section" id="uploadSection">
+        <div class="section-header reveal">
+            <span class="eyebrow">Share Yours</span>
+            <h2>Upload Your Glow-Up</h2>
+            <div class="divider"></div>
+            <p>Show the world your transformation — from simple to stunning.</p>
+        </div>
+        <div class="upload-card reveal">
+            <div class="upload-images-row">
+                <div class="upload-zone" id="beforeZone" onclick="triggerUpload('beforeInput')">
+                    <input type="file" id="beforeInput" accept="image/*" style="display:none"
+                        onchange="previewImg(this,'beforePreview','beforeZone')" />
+                    <div class="upload-placeholder" id="beforePreview">
+                        <span class="upload-icon">📷</span>
+                        <span class="upload-label">Before Photo</span>
+                        <span class="upload-sublabel">Street / Original</span>
+                    </div>
+                </div>
+                <div class="upload-arrow">→</div>
+                <div class="upload-zone" id="afterZone" onclick="triggerUpload('afterInput')">
+                    <input type="file" id="afterInput" accept="image/*" style="display:none"
+                        onchange="previewImg(this,'afterPreview','afterZone')" />
+                    <div class="upload-placeholder" id="afterPreview">
+                        <span class="upload-icon">✨</span>
+                        <span class="upload-label">After Photo</span>
+                        <span class="upload-sublabel">Plated / 5-Star</span>
+                    </div>
+                </div>
+            </div>
+            <div class="upload-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Dish Name</label>
+                        <input type="text" id="dishName" placeholder="e.g. Elevated Street Tacos" />
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="dishCategory">
+                            <option>Street Food</option>
+                            <option>Dessert</option>
+                            <option>Gourmet</option>
+                            <option>Asian</option>
+                            <option>Italian</option>
+                            <option>Fusion</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="dishDesc" placeholder="Tell the community how you elevated this dish..."></textarea>
+                </div>
+                <div class="upload-form-footer">
+                    <div class="form-group" style="flex:1">
+                        <label>Your Username</label>
+                        <input type="text" id="userName" placeholder="@yourname" />
+                    </div>
+                    <button class="btn btn-primary" style="align-self:flex-end;min-height:44px" onclick="postGlowup()">
+                        🚀 Post Glow-Up
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMMUNITY FEED -->
+    <section class="section community-section" id="community">
+        <div class="section-header reveal">
+            <span class="eyebrow">Community Feed</span>
+            <h2>Top Glow-Ups Today</h2>
+            <div class="divider"></div>
+        </div>
+        <!-- Filters -->
+        <div class="glowup-filters reveal">
+            <button class="tag-pill active" onclick="filterGlowups(this,'all')">All</button>
+            <button class="tag-pill" onclick="filterGlowups(this,'street')">Street Food</button>
+            <button class="tag-pill" onclick="filterGlowups(this,'dessert')">Dessert</button>
+            <button class="tag-pill" onclick="filterGlowups(this,'gourmet')">Gourmet</button>
+            <button class="tag-pill" onclick="filterGlowups(this,'asian')">Asian</button>
+        </div>
+        <!-- Community Pinterest Grid -->
+        <div class="community-grid" id="communityGrid">
+
+            <div class="glowup-card" data-cat="gourmet">
+                <div class="glowup-img-wrap">
+                    <img src="gourmet_dish1_1772185547777.png" alt="Salmon dish" />
+                    <div class="glowup-overlay">
+                        <button class="like-btn" onclick="toggleLike(this)">❤️ <span
+                                class="like-count">284</span></button>
+                        <button class="comment-btn" onclick="openCommentModal()">💬 12</button>
+                    </div>
+                </div>
+                <div class="glowup-info">
+                    <div class="trending-user">
+                        <div class="avatar">SC</div>
+                        <div>
+                            <span class="user-name">@sanchezchef</span>
+                            <span class="dish-title">Seared Salmon Elegance</span>
+                        </div>
+                    </div>
+                    <p class="glowup-desc">Took a simple pan-fried salmon and elevated it with microgreens, beet
+                        reduction and lemon foam.</p>
+                    <div class="glowup-tags">
+                        <span class="tag-pill" style="font-size:0.7rem;padding:0.2rem 0.7rem">Gourmet</span>
+                        <span class="tag-pill" style="font-size:0.7rem;padding:0.2rem 0.7rem">Seafood</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glowup-card glowup-card--tall" data-cat="dessert">
+                <div class="glowup-img-wrap">
+                    <img src="dessert_gourmet_1772185579560.png" alt="Chocolate lava cake" />
+                    <div class="glowup-overlay">
+                        <button class="like-btn" onclick="toggleLike(this)">❤️ <span
+                                class="like-count">512</span></button>
+                        <button class="comment-btn" onclick="openCommentModal()">💬 48</button>
+                    </div>
+                </div>
+                <div class="glowup-info">
+                    <div class="trending-user">
+                        <div class="avatar" style="background:var(--yellow);color:var(--text)">MD</div>
+                        <div>
+                            <span class="user-name">@mdesserts</span>
+                            <span class="dish-title">Lava Cake Royale</span>
+                        </div>
+                    </div>
+                    <p class="glowup-desc">Transformed a basic chocolate cake into a Michelin-worthy dessert with gold
+                        leaf and raspberry coulis.</p>
+                    <div class="glowup-tags">
+                        <span class="tag-pill" style="font-size:0.7rem;padding:0.2rem 0.7rem">Dessert</span>
+                        <span class="tag-pill" style="font-size:0.7rem;padding:0.2rem 0.7rem">French</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glowup-card" data-cat="street">
+                <div class="glowup-img-wrap">
+                    <img src="glowup_featured_1772185477845.png" alt="Burger glow-up" />
+                    <div class="glowup-overlay">
+                        <button class="like-btn" onclick="toggleLike(this)">❤️ <span
+                                class="like-count">193</span></button>
+                        <button class="comment-btn" onclick="openCommentModal()">💬 21</button>
+                    </div>
+                </div>
+                <div class="glowup-info">
+                    <div class="trending-user">
+                        <div class="avatar" style="background:var(--green)">KJ</div>
+                        <div>
+                            <span class="user-name">@kitchenjamez</span>
+                            <span class="dish-title">Artisan Burger Glow</span>
+                        </div>
+                    </div>
+                    <p class="glowup-desc">Street burger → premium slate-plated gourmet experience. Same ingredients,
+                        different world.</p>
+                    <div class="glowup-tags">
+                        <span class="tag-pill" style="font-size:0.7rem;padding:0.2rem 0.7rem">Street Food</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glowup-card glowup-card--tall" data-cat="asian">
+                <div class="glowup-img-wrap">
+                    <img src="food_grid_collage_1772185495502.png" alt="Asian fusion" />
+                    <div class="glowup-overlay">
+                        <button class="like-btn" onclick="toggleLike(this)">❤️ <span
+                                class="like-count">377</span></button>
+                        <button class="comment-btn" onclick="openCommentModal()">💬 35</button>
+                    </div>
+                </div>
+                <div class="glowup-info">
+                    <div class="trending-user">
+                        <div class="avatar" style="background:#e63946;color:white">TL</div>
+                        <div>
+                            <span class="user-name">@tastelens</span>
+                            <span class="dish-title">World Cuisine Collage</span>
+                        </div>
+                    </div>
+                    <p class="glowup-desc">Created a multi-cuisine tasting experience with professional plating and
+                        color theory.</p>
+                    <div class="glowup-tags">
+                        <span class="tag-pill" style="font-size:0.7rem;padding:0.2rem 0.7rem">Asian</span>
+                        <span class="tag-pill" style="font-size:0.7rem;padding:0.2rem 0.7rem">Fusion</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glowup-card" data-cat="street">
+                <div class="glowup-img-wrap">
+                    <img src="street_food_banner_1772185562453.png" alt="Street Market" />
+                    <div class="glowup-overlay">
+                        <button class="like-btn" onclick="toggleLike(this)">❤️ <span
+                                class="like-count">209</span></button>
+                        <button class="comment-btn" onclick="openCommentModal()">💬 18</button>
+                    </div>
+                </div>
+                <div class="glowup-info">
+                    <div class="trending-user">
+                        <div class="avatar" style="background:#6c63ff;color:white">NM</div>
+                        <div>
+                            <span class="user-name">@noodle_master</span>
+                            <span class="dish-title">Market Noodle Artistry</span>
+                        </div>
+                    </div>
+                    <p class="glowup-desc">Night market noodles elevated with precision garnish and white ceramic
+                        presentation.</p>
+                    <div class="glowup-tags">
+                        <span class="tag-pill" style="font-size:0.7rem;padding:0.2rem 0.7rem">Street Food</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="text-center mt-4 reveal">
+            <button class="btn btn-primary" onclick="loadMoreGlowups()">Load More Glow-Ups</button>
+        </div>
+    </section>
+
+    <!-- COMMENT MODAL -->
+    <div class="modal-overlay" id="commentModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('commentModal')">✕</button>
+            <h3 style="font-size:1.3rem;margin-bottom:1.2rem">💬 Comments</h3>
+            <div class="comment-list">
+                <div class="comment-item">
+                    <div class="avatar" style="font-size:0.7rem;width:32px;height:32px">AM</div>
+                    <div class="comment-body">
+                        <span class="comment-user">@amirafood</span>
+                        <p>This is absolutely breathtaking! 😍</p>
+                    </div>
+                </div>
+                <div class="comment-item">
+                    <div class="avatar" style="background:var(--green);font-size:0.7rem;width:32px;height:32px">PK</div>
+                    <div class="comment-body">
+                        <span class="comment-user">@pkitchen</span>
+                        <p>The plating is art. Inspired to try this!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="comment-input-row">
+                <input type="text" id="newComment" placeholder="Add a comment..." />
+                <button class="btn btn-primary" style="padding:0.65rem 1.2rem;font-size:0.85rem"
+                    onclick="addComment()">Post</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal" style="text-align:center">
+            <button class="modal-close" onclick="closeModal('successModal')">✕</button>
+            <div style="font-size:4rem;margin-bottom:1rem">🎉</div>
+            <h2 style="font-size:1.8rem;margin-bottom:0.6rem">Glow-Up Posted!</h2>
+            <p style="color:var(--text-muted);margin-bottom:2rem">Your dish is now live in the community feed. Watch the
+                likes roll in!</p>
+            <button class="btn btn-primary" onclick="closeModal('successModal')" style="width:100%">View My
+                Post</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo" style="color:var(--yellow)">Flavor<span
+                        style="color:var(--orange)">Fumble</span></a>
+                <p>A cinematic food discovery platform combining exploration, gamification, creativity, and
+                    sustainability.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="roulette.html">Crave Roulette</a></li>
+                    <li><a href="glowup.html">Gourmet Glow-Up</a></li>
+                    <li><a href="savefood.html">Food Rescue</a></li>
+                    <li><a href="explorer.html">Food Explorer</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>For Business</h4>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 FlavorFumble. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="glowup.js"></script>
+</body>
+
+</html>
